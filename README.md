@@ -21,7 +21,7 @@ The `certora/` directory contains the Certora CVL specifications, Solidity harne
 | **RepaymentRatio** | Repayment ratio preserved, unlock does not exceed locked, no underflow | 3 |
 | **SegmentValidity** | Segment encoding round-trips, invalid configurations rejected | 5 |
 
-**Total: 6 property groups, 24 rules — all verified.**
+**Total: 6 property groups, 27 rules — all verified.**
 
 ### Harnesses (`certora/harnesses/`)
 
@@ -34,6 +34,16 @@ Solidity contracts that expose internal library functions to the Certora prover:
 ### Configuration (`certora/conf/`)
 
 Certora run configurations for each spec, specifying harness contracts, loop iteration bounds, and SMT solver timeouts.
+
+## Reproduce
+
+| What | Needs | Rules |
+|------|-------|-------|
+| `forge test` in this repository | [Foundry](https://getfoundry.sh) and `npm ci` | The 6 rules of LoanSafety and RepaymentRatio, as fuzz tests |
+| `certoraRun certora/conf/LoanSafety.conf`, `RepaymentRatio.conf` | A Certora key, `solc` 0.8.28, and `@oz` mapped to OpenZeppelin Contracts 5 | The same 6 rules, as proofs |
+| The other four configurations | Also the protocol source (`@iss/...`), which is not in this repository | The other 21 rules |
+
+The fuzz tests in `test/` use the same harness, preconditions and assertions as the CVL specs. They sample 20,000 inputs per rule. They can find a counterexample but do not prove a rule. One more test bounds the rounding of the borrowing power, which the header of `LoanSafety.spec` describes but no CVL rule covers.
 
 ## License
 

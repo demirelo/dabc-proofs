@@ -1,0 +1,8 @@
+{
+  "name": "dabc-proofs",
+  "private": true,
+  "description": "Dependency of the Foundry tests in test/",
+  "devDependencies": {
+    "@openzeppelin/contracts": "5.1.0"
+  }
+}

@@ -1,0 +1,13 @@
+# Local tests of certora/harnesses/RepaymentHarness.sol. The Certora runs use certora/conf/.
+[profile.default]
+src = "certora/harnesses"
+test = "test"
+libs = ["node_modules"]
+solc = "0.8.28"
+remappings = ["@oz/=node_modules/@openzeppelin/contracts/"]
+# the other two harnesses import the protocol source, which is not in this repository
+skip = ["*/DiscreteCurveMathHarness.sol", "*/PackedSegmentHarness.sol"]
+
+[fuzz]
+runs = 20000
+seed = "0x1"
